@@ -1,0 +1,18 @@
+{% extends "emails/_layout.html" %}
+{% block title %}New sign-in{% endblock %}
+{% block body %}
+  <h1 style="margin-top: 0; font-size: 22px;">New sign-in to your account</h1>
+  <p style="line-height: 1.6;">Hi {{ username }},</p>
+  <p style="line-height: 1.6;">Your <strong>{{ app_name }}</strong> account (<strong>{{ email }}</strong>) was just signed in.</p>
+  <table style="width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 14px;">
+    <tr>
+      <td style="padding: 8px 0; color: #557480; width: 120px;">Time</td>
+      <td style="padding: 8px 0;">{{ signed_in_at }}</td>
+    </tr>
+    <tr>
+      <td style="padding: 8px 0; color: #557480;">IP address</td>
+      <td style="padding: 8px 0;">{{ ip_address }}</td>
+    </tr>
+  </table>
+{% endblock %}
+{% block footer %}If this was you, there's nothing to do. If you don't recognise it, contact support straight away.{% endblock %}

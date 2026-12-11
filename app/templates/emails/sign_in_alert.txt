@@ -1,0 +1,8 @@
+{% autoescape false %}Hi {{ username }},
+
+Your {{ app_name }} account ({{ email }}) was just signed in.
+Time: {{ signed_in_at }}
+IP address: {{ ip_address }}
+
+If this was you, there's nothing to do. If you don't recognise it, contact support straight away.
+{% endautoescape %}

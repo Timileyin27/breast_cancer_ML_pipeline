@@ -1,0 +1,8 @@
+{% extends "emails/_layout.html" %}
+{% block title %}Welcome{% endblock %}
+{% block body %}
+  <h1 style="margin-top: 0; font-size: 22px;">Welcome, {{ username }}!</h1>
+  <p style="line-height: 1.6;">Your <strong>{{ app_name }}</strong> account for <strong>{{ email }}</strong> is ready.</p>
+  <p style="line-height: 1.6;">There's no password to remember: whenever you sign in, we'll email you a single-use code.</p>
+{% endblock %}
+{% block footer %}If you didn't create this account, you can safely ignore this email.{% endblock %}

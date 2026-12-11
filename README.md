@@ -10,6 +10,68 @@ The project also explores unsupervised learning to investigate whether tumour me
 
 > **Disclaimer:** This project is for educational purposes only. It is not a clinically validated diagnostic system and must not be used to make medical decisions.
 
+## Web app
+
+The repo also contains a server-rendered FastAPI web app: the research workspace front door that will later serve model predictions. People create an account with a username and email, and sign in with a single-use six-digit code sent by email. There are no passwords.
+
+Live link: _not deployed yet_.
+
+### Features
+
+- Sign up, sign in with an emailed code, sign out
+- Codes are random, stored only as a keyed hash, expire after `OTP_EXPIRE_MINUTES`, work once, and are burned after 5 wrong guesses
+- Rate limits per IP and per email on sign-up, code requests and code guesses
+- CSRF tokens on every form; auth JWT in an `HttpOnly`, `Secure`, `SameSite=Lax` cookie
+- Welcome and new-sign-in notification emails (failures never block the user)
+
+### Tech stack
+
+FastAPI, Jinja2 templates, Bootstrap 5 (CDN), SQLAlchemy 2 + PostgreSQL, Alembic, Pydantic v2 + pydantic-settings, python-jose, Resend for email, uv, Ruff, pytest.
+
+### Setup
+
+```bash
+uv sync
+cp .env.example .env                 # then fill in the values (see comments in the file)
+uv run alembic upgrade head
+uv run fastapi dev app/main.py       # http://localhost:8000
+```
+
+Generate `SECRET_KEY` and `SESSION_SECRET_KEY` with `python -c "import secrets; print(secrets.token_urlsafe(48))"`. Codes are only delivered when `RESEND_API_KEY` is set and `EMAIL_ENABLED=True`.
+
+There is no admin role yet, so there is no `scripts/create_admin.py`.
+
+### Running tests
+
+Tests need a PostgreSQL database named `<POSTGRES_DB>_test` (e.g. `breast_cancer_test`). The suite rebuilds its schema from the migrations on every run.
+
+```bash
+createdb breast_cancer_test
+uv run pytest
+uv run ruff check . && uv run ruff format --check .
+```
+
+### Pages
+
+| URL | Who can see it |
+|---|---|
+| `/` | Everyone: redirects to sign-up, or to the account page when signed in |
+| `/auth/sign-up` | Everyone |
+| `/auth/sign-in` | Everyone |
+| `/auth/sign-in/code` | Someone who has just asked for a code |
+| `/auth/sign-out` (POST) | Signed-in users |
+| `/admin/account` | Signed-in users (others are redirected to sign in) |
+| `/healthz` | Everyone (health check) |
+
+### Deployment
+
+- Build: the `Dockerfile` (`python:3.12-slim` + uv). Start: runs `alembic upgrade head`, then uvicorn with `--proxy-headers` so client IPs and `https://` links are right behind Render/Railway.
+- Set every key in `.env.example`; leave `COOKIE_SECURE=True`. `DATABASE_URL` may be a `postgres://` URL.
+- Rate limits are kept in memory, so run a single instance (or move them to Redis first).
+- `compose.yaml` runs the app with a local Postgres for development.
+
+Non-obvious decisions are recorded in [`docs/DECISIONS.md`](docs/DECISIONS.md).
+
 ## Objectives
 
 - Build a structured Python pipeline for preparing data for machine learning.

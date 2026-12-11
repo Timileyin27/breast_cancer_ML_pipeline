@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% from "macros/forms.html" import field, csrf %}
+{% from "macros/ui.html" import auth_story %}
+{% block title %}Sign in{% endblock %}
+{% block content %}
+<div class="auth-layout row g-0">
+  {{ auth_story(
+       "Welcome back. We'll keep it simple.",
+       "No password to reset and no security questions. Just a private code sent to your email.",
+       "Your code is just for you",
+       "It expires shortly and can only be used once. We'll never ask you to share it.") }}
+
+  <section class="auth-card col-lg-6" aria-labelledby="page-title">
+    <p class="eyebrow">Secure account access</p>
+    <h1 id="page-title" class="h3">Sign in to your account</h1>
+    <p class="text-muted">Enter your email and we'll send you a private six-digit code.</p>
+
+    <form method="post" action="{{ url_for('request_sign_in_code') }}" novalidate data-submitting-text="Sending your code…">
+      {{ csrf(request) }}
+      {{ field("email", "Email address", form, errors, type="email",
+               placeholder="you@example.com", autocomplete="email", autofocus=true) }}
+      <button type="submit" class="btn btn-brand w-100">Email me a sign-in code</button>
+    </form>
+
+    <p class="mt-4 mb-0 text-muted">
+      New here? <a href="{{ url_for('sign_up_form') }}">Create an account</a>
+    </p>
+  </section>
+</div>
+{% endblock %}

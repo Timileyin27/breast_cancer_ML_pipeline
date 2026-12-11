@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% from "macros/forms.html" import field, csrf %}
+{% from "macros/ui.html" import auth_story %}
+{% block title %}Enter your sign-in code{% endblock %}
+{% block content %}
+<div class="auth-layout row g-0">
+  {{ auth_story(
+       "Almost there.",
+       "Open the email we just sent and type the six-digit code here.",
+       "Your code is just for you",
+       "It expires shortly and can only be used once. We'll never ask you to share it.") }}
+
+  <section class="auth-card col-lg-6" aria-labelledby="page-title">
+    <p class="eyebrow">Check your inbox</p>
+    <h1 id="page-title" class="h3">Enter your sign-in code</h1>
+    <p class="text-muted mb-1">We sent a six-digit code to</p>
+    <p class="fw-semibold text-break">{{ email }}</p>
+
+    <form method="post" action="{{ url_for('verify_code') }}" novalidate data-submitting-text="Signing you in…">
+      {{ csrf(request) }}
+      {{ field("code", "Six-digit code", {}, errors, placeholder="000000",
+               autocomplete="one-time-code", inputmode="numeric", pattern="[0-9]{6}",
+               minlength=6, maxlength=6, autofocus=true,
+               hint="Enter the code from your email to continue.") }}
+      <button type="submit" class="btn btn-brand w-100">Verify and sign in</button>
+    </form>
+
+    <form method="post" action="{{ url_for('resend_code') }}" class="mt-3">
+      {{ csrf(request) }}
+      <button type="submit" class="btn btn-link p-0">Send a new code</button>
+    </form>
+    <p class="mt-3 mb-0 text-muted">
+      Wrong email? <a href="{{ url_for('sign_in_form') }}">Start again</a>
+    </p>
+  </section>
+</div>
+{% endblock %}

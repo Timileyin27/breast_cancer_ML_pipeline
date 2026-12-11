@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Something went wrong{% endblock %}
+{% block content %}
+<section class="error-page text-center mx-auto">
+  <p class="eyebrow">500</p>
+  <h1 class="h3">Something went wrong on our side</h1>
+  <p class="text-muted">It's been logged. Please try again in a moment.</p>
+  <a class="btn btn-brand" href="{{ url_for('home') }}">Go to the start</a>
+</section>
+{% endblock %}

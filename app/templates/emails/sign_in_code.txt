@@ -1,0 +1,7 @@
+{% autoescape false %}Hi {{ username }},
+
+Your {{ app_name }} sign-in code is: {{ code }}
+
+It expires in {{ expire_minutes }} minutes and can only be used once.
+If you didn't ask for this code, you can ignore this email.
+{% endautoescape %}

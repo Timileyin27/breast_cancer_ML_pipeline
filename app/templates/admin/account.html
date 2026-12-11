@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% from "macros/ui.html" import verification_badge %}
+{% block title %}Your account{% endblock %}
+{% block content %}
+<article class="account-card mx-auto">
+  <header class="account-card__header">
+    <p class="eyebrow">Your account</p>
+    <h1 class="h3 mb-1">Welcome, {{ current_user.username }}</h1>
+    <p class="mb-0">Manage your research workspace account and sign-in details.</p>
+  </header>
+
+  <section class="account-card__section" aria-labelledby="profile-heading">
+    <h2 id="profile-heading" class="h5">Profile</h2>
+    <dl class="row mb-0">
+      <dt class="col-sm-4">Username</dt>
+      <dd class="col-sm-8">{{ current_user.username }}</dd>
+      <dt class="col-sm-4">Email address</dt>
+      <dd class="col-sm-8 text-break">{{ current_user.email }}</dd>
+      <dt class="col-sm-4">Account status</dt>
+      <dd class="col-sm-8">{{ verification_badge(current_user.is_verified) }}</dd>
+      <dt class="col-sm-4">Member since</dt>
+      <dd class="col-sm-8">{{ current_user.created_at | datetime("%d %b %Y") }}</dd>
+    </dl>
+  </section>
+
+  <section class="account-card__section" aria-labelledby="security-heading">
+    <h2 id="security-heading" class="h5">Sign-in and security</h2>
+    <p class="mb-0">
+      You sign in with a single-use code sent to your email. We'll also email you
+      each time your account is signed in. Sign out when you're finished,
+      especially on a shared computer.
+    </p>
+  </section>
+</article>
+{% endblock %}

@@ -1,0 +1,22 @@
+{# The explanatory side panel shown next to each sign-up / sign-in card. #}
+{% macro auth_story(heading, body, note_title, note_body) %}
+  <section class="auth-story col-lg-6 d-none d-lg-flex flex-column justify-content-between">
+    <span class="auth-story__icon" aria-hidden="true">+</span>
+    <div>
+      <p class="auth-story__heading">{{ heading }}</p>
+      <p class="auth-story__body">{{ body }}</p>
+    </div>
+    <div class="auth-story__note">
+      <strong>{{ note_title }}</strong>
+      <span>{{ note_body }}</span>
+    </div>
+  </section>
+{% endmacro %}
+
+{% macro verification_badge(is_verified) %}
+  {% if is_verified %}
+    <span class="badge text-bg-success">Verified</span>
+  {% else %}
+    <span class="badge text-bg-warning">Verification needed</span>
+  {% endif %}
+{% endmacro %}
