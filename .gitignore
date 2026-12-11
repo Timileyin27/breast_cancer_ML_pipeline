@@ -21,7 +21,7 @@ wheels/
 *.egg-info/
 .pytest_cache/
 .ruff_cache/
-
+claude.MD/
 # OS / editors
 .DS_Store
 .idea/
