@@ -1,0 +1,7 @@
+{% autoescape false %}Welcome, {{ username }}!
+
+Your {{ app_name }} account for {{ email }} is ready.
+There's no password to remember: whenever you sign in, we'll email you a single-use code.
+
+If you didn't create this account, you can safely ignore this email.
+{% endautoescape %}

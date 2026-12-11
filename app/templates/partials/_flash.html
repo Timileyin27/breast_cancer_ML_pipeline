@@ -1,0 +1,6 @@
+{% for flash in get_flashed_messages(request) %}
+  <div class="alert alert-{{ flash.category }} alert-dismissible fade show" role="alert">
+    {{ flash.message }}
+    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+  </div>
+{% endfor %}
